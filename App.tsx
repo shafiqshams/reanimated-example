@@ -1,17 +1,24 @@
 import { StatusBar } from "expo-status-bar";
 import { Button, StyleSheet, View } from "react-native";
-import Animated, { useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, {
+  useSharedValue,
+  withSpring,
+  withTiming,
+} from "react-native-reanimated";
 
 export default function App() {
   const width = useSharedValue(150);
   const height = useSharedValue(150);
+  const backgroundColor = useSharedValue("teal");
 
   const startAnimation = () => {
     const randomWidth = Math.random() * 300;
     const randomHeight = Math.random() * 300;
+    const randomColor = `hsl(${Math.floor(Math.random() * 360)}, 100%, 50%)`;
 
-    width.value = withTiming(randomWidth);
-    height.value = withTiming(randomHeight);
+    width.value = withSpring(randomWidth);
+    height.value = withSpring(randomHeight);
+    backgroundColor.value = withTiming(randomColor, { duration: 1000 });
   };
 
   return (
@@ -21,7 +28,7 @@ export default function App() {
         style={{
           width: width,
           height: height,
-          backgroundColor: "red",
+          backgroundColor: backgroundColor,
         }}
       />
 
