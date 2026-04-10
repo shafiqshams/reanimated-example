@@ -1,14 +1,17 @@
 import { StatusBar } from "expo-status-bar";
 import { Button, StyleSheet, View } from "react-native";
-import Animated, { useSharedValue } from "react-native-reanimated";
+import Animated, { useSharedValue, withTiming } from "react-native-reanimated";
 
 export default function App() {
   const width = useSharedValue(150);
   const height = useSharedValue(150);
 
   const startAnimation = () => {
-    width.value = Math.random() * 300;
-    height.value = Math.random() * 300;
+    const randomWidth = Math.random() * 300;
+    const randomHeight = Math.random() * 300;
+
+    width.value = withTiming(randomWidth);
+    height.value = withTiming(randomHeight);
   };
 
   return (
@@ -30,8 +33,8 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
