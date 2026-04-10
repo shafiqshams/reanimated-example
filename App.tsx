@@ -1,10 +1,27 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from "expo-status-bar";
+import { Button, StyleSheet, View } from "react-native";
+import Animated, { useSharedValue } from "react-native-reanimated";
 
 export default function App() {
+  const width = useSharedValue(150);
+  const height = useSharedValue(150);
+
+  const startAnimation = () => {
+    width.value = Math.random() * 300;
+    height.value = Math.random() * 300;
+  };
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
+      <Button onPress={startAnimation} title="Start Animation" />
+      <Animated.View
+        style={{
+          width: width,
+          height: height,
+          backgroundColor: "red",
+        }}
+      />
+
       <StatusBar style="auto" />
     </View>
   );
