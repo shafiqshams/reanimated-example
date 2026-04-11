@@ -1,11 +1,13 @@
 import { StatusBar } from "expo-status-bar";
-import { Button, StyleSheet, View } from "react-native";
+import { Button, StyleSheet, TextInput, View } from "react-native";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withSpring,
   withTiming,
 } from "react-native-reanimated";
+
+const AnimatedInput = Animated.createAnimatedComponent(TextInput);
 
 export default function App() {
   const width = useSharedValue(150);
@@ -30,9 +32,18 @@ export default function App() {
     };
   });
 
+  const animatedInputStyles = useAnimatedStyle(() => {
+    return {
+      backgroundColor: backgroundColor.value,
+    };
+  });
+
   return (
     <View style={styles.container}>
       <Button onPress={startAnimation} title="Start Animation" />
+      <AnimatedInput
+        style={[animatedInputStyles, { height: 50, margin: 10 }]}
+      />
       <Animated.View style={animatedStyles} />
 
       <StatusBar style="auto" />
@@ -44,7 +55,5 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
-    alignItems: "center",
-    justifyContent: "center",
   },
 });
