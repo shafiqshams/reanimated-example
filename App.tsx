@@ -1,6 +1,7 @@
 import { StatusBar } from "expo-status-bar";
 import { Button, StyleSheet, View } from "react-native";
 import Animated, {
+  useAnimatedStyle,
   useSharedValue,
   withSpring,
   withTiming,
@@ -21,16 +22,18 @@ export default function App() {
     backgroundColor.value = withTiming(randomColor, { duration: 1000 });
   };
 
+  const animatedStyles = useAnimatedStyle(() => {
+    return {
+      width: width.value,
+      height: height.value,
+      backgroundColor: backgroundColor.value,
+    };
+  });
+
   return (
     <View style={styles.container}>
       <Button onPress={startAnimation} title="Start Animation" />
-      <Animated.View
-        style={{
-          width: width,
-          height: height,
-          backgroundColor: backgroundColor,
-        }}
-      />
+      <Animated.View style={animatedStyles} />
 
       <StatusBar style="auto" />
     </View>
